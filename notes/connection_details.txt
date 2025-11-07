@@ -1,0 +1,45 @@
+============================
+Snowflake Connection Details
+============================
+
+Account URL:
+your snowflake url 
+
+Warehouse:
+WH_CHURN_XS   (XSMALL, Auto-suspend 60 sec)
+
+Database:
+CHURN_DB
+
+Schemas:
+- BRONZE  : Raw ingested data (from CSV)
+- SILVER  : Cleaned & typed views
+- GOLD    : Feature tables & BI views
+- ADMIN   : Stage, file formats, tasks
+
+Stage:
+@CHURN_DB.ADMIN.STG_CHURN_INTERNAL
+
+File Format:
+FF_CSV_CHURN  (CSV, skip header 1, null_if = ('','NULL','null'))
+
+Task:
+CHURN_DB.GOLD.T_BUILD_FEATURES
+  - Rebuilds Gold tables nightly at 02:00 Europe/London
+  - Uses Warehouse WH_CHURN_XS
+
+Power BI Connection:
+Server   : your snowflake server name
+Warehouse: WH_CHURN_XS
+Database : CHURN_DB
+Schema   : GOLD
+Auth     : Username / Password (same as Snowsight)
+
+Dataset Source:
+Telco Customer Churn (Kaggle)
+https://www.kaggle.com/blastchar/telco-customer-churn
+
+Created By:
+Shefali Sawardekar
+Date: November 2025
+Project: Snowflake Customer Churn Analytics
